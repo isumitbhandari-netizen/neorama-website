@@ -16,6 +16,8 @@ import MWBCaseStudy from "./components/MWBCaseStudy";
 import KhanSahebCaseStudy from "./components/KhanSahebCaseStudy";
 import GoldenMirrorCaseStudy from "./components/GoldenMirrorCaseStudy";
 import MonarqueCaseStudy from "./components/MonarqueCaseStudy";
+import AIProjectCaseStudy from "./components/AIProjectCaseStudy";
+import { AI_PROJECT_BY_ID } from "./aiProjects";
 import SocialMediaGallery from "./components/SocialMediaGallery";
 import ServicesShowcase from "./components/ServicesShowcase";
 // @ts-ignore
@@ -1295,6 +1297,18 @@ export default function App() {
         <GoldenMirrorCaseStudy
           onClose={closeProject}
           onRequestContact={requestContact}
+        />
+      ) : selectedProject && AI_PROJECT_BY_ID.has(selectedProject.id) ? (
+        <AIProjectCaseStudy
+          project={AI_PROJECT_BY_ID.get(selectedProject.id)!}
+          onClose={closeProject}
+          onRequestContact={requestContact}
+          onSelectProjectById={(id) => {
+            const relProj = PROJECTS.find(p => p.id === id);
+            if (relProj) {
+              openProject(relProj);
+            }
+          }}
         />
       ) : selectedProject?.id === "monarque-gold-diamond" ? (
         <MonarqueCaseStudy

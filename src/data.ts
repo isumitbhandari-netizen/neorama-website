@@ -346,6 +346,114 @@ export const PROJECTS: Project[] = [
     deliverables: "AI Fashion Film, Generative Editorial Photography, Art Direction, Character & Print Consistency, Macro Detail, Editorial Retouch",
     vimeoIds: ["1209790393"],
     year: "2026"
+  },
+  {
+    id: "star-cement-star-vivaah",
+    title: "Star Cement × Star Vivaah | AI Film Series",
+    category: "AI Production // Star Cement × Star Vivaah",
+    tags: ["AI Production", "AI Film Series", "Generative Video", "Art Direction"],
+    imageUrl: "/images/ai/posters/1254759191.webp",
+    description: "A series of short AI films for Star Cement, each one built around a single moment in a family's life — from The Morning Surprise to Wake-Up Call.",
+    clientBrief: "A series of short AI films for Star Cement, each one built around a single moment in a family's life — from The Morning Surprise to Wake-Up Call.\n\nEvery episode lands one everyday story in a single short scene, with recurring characters held consistent across the whole run. Written, generated, cut and scored as a set, the series gives Star Cement a steady stream of vertical films for its social channels.",
+    deliverables: "Concept, Script, AI Production, Character Consistency, Edit, Sound",
+    vimeoIds: ["1254759191", "1254759143", "1254758696", "1254758998", "1254758959", "1254758956", "1254758958", "1254758698", "1254758695", "1254758694"],
+    year: "2026"
+  },
+  {
+    id: "kataria-jewels-ai",
+    title: "Kataria Jewels | AI Jewellery Campaign",
+    category: "AI Production // Kataria Jewels",
+    tags: ["AI Production", "AI Jewellery Campaign", "Generative Video", "Art Direction"],
+    imageUrl: "/images/ai/stills/kataria-001.webp",
+    description: "A festive reel, campaign stills and a website design built around a single pink diamond ring, produced end-to-end with AI.",
+    clientBrief: "A festive reel, campaign stills and a website design built around a single pink diamond ring, produced end-to-end with AI.\n\nThe ring is the hero of every frame, rendered accurately in close-up and on models — including an Indian-model edit for the home market. The work extends into a full website design, from the home page and bridal collection to product detail and the shopping bag.",
+    deliverables: "AI Production, Art Direction, Product Accuracy, Web Design",
+    vimeoIds: ["1254759194"],
+    year: "2026"
+  },
+  {
+    id: "linen-and-linens-ai",
+    title: "Linen and Linens | AI Fashion Reels & Stills",
+    category: "AI Production // Linen and Linens",
+    tags: ["AI Production", "AI Fashion Reels & Stills", "Generative Video", "Art Direction"],
+    imageUrl: "/images/ai/stills/linen-ai-001.webp",
+    description: "Linen and Linens looks taken into studio, atelier, resort and mud-house worlds with AI.",
+    clientBrief: "Linen and Linens looks taken into studio, atelier, resort and mud-house worlds with AI.\n\nThe Opal and Amber co-ord sets, the crushed top with trouser and the meadow dress each get paired environments, with the garment's weave and drape kept true from frame to frame. Reels — including a bus-banner cut — sit alongside the editorial stills.",
+    deliverables: "AI Production, Art Direction, Garment Consistency, Edit",
+    vimeoIds: ["1219608779", "1219608770", "1219608749", "1219608708", "1219608788", "1219608750", "1219608709"],
+    year: "2026"
+  },
+  {
+    id: "rapido-ai",
+    title: "Rapido | AI Commercial",
+    category: "AI Production // Rapido",
+    tags: ["AI Production", "AI Commercial", "Generative Video", "Art Direction"],
+    imageUrl: "/images/ai/posters/1219608707.webp",
+    description: "An AI commercial that follows an older couple and a wrapped gift through a busy metro station.",
+    clientBrief: "An AI commercial that follows an older couple and a wrapped gift through a busy metro station.\n\nCrowds, stairs, platforms and a closing train door set up a small, very human story, told in close-ups and wide station frames that feel shot on location. Scripted, storyboarded and generated shot by shot, then cut and graded like a live-action film, landing on the line Rapido Bulao, Jhanjhat Nahi.",
+    deliverables: "Script, Storyboard, AI Production, Edit, Colour, Sound",
+    vimeoIds: ["1219608707"],
+    year: "2026"
+  },
+  {
+    id: "mitsubishi-electric-ai",
+    title: "Mitsubishi Electric | AI Product Film",
+    category: "AI Production // Mitsubishi Electric",
+    tags: ["AI Production", "AI Product Film", "Generative Video", "Art Direction"],
+    imageUrl: "/images/ai/posters/1254759199.webp",
+    description: "An industrial product film that makes a power regeneration converter easy to understand.",
+    clientBrief: "An industrial product film that makes a power regeneration converter easy to understand.\n\nComplex engineering is explained visually — what the FR-XC does, where it sits on the factory floor and why it saves energy — in a widescreen film built for trade shows, sales decks and the web.",
+    deliverables: "AI Production, Motion, Edit",
+    vimeoIds: ["1254759199"],
+    year: "2026"
+  },
+  {
+    id: "campa-cola-ai",
+    title: "Campa Cola | AI Product Films",
+    category: "AI Production // Campa Cola",
+    tags: ["AI Production", "AI Product Films", "Generative Video", "Art Direction"],
+    imageUrl: "/images/ai/posters/1219608915.webp",
+    description: "Short AI product films with an accurate, ice-cold bottle as the star.",
+    clientBrief: "Short AI product films with an accurate, ice-cold bottle as the star.\n\nBold colour, condensation and motion make the product the whole story, cut tight for vertical feeds.",
+    deliverables: "AI Production, Art Direction, Product Accuracy, Edit",
+    vimeoIds: ["1219608915", "1219608904"],
+    year: "2026"
+  },
+  {
+    id: "atovio-pebble-ai",
+    title: "Atovio Pebble | AI Product Films & UGC",
+    category: "AI Production // Atovio Pebble",
+    tags: ["AI Production", "AI Product Films & UGC", "Generative Video", "Art Direction"],
+    imageUrl: "/images/ai/posters/1219608950.webp",
+    description: "Films for a pocket tech product: a hero product film, product ads and a UGC-style spot.",
+    clientBrief: "Films for a pocket tech product: a hero product film, product ads and a UGC-style spot.\n\nA consistent character, Ananya, carries the ads through real-feeling Indian locations, while the product film keeps the device itself in sharp focus. Each film starts from a visual storyboard and is generated shot by shot.",
+    deliverables: "Concept, Storyboard, AI Production, Voiceover, Edit",
+    vimeoIds: ["1219608812", "1219608950", "1219608963", "1219608824"],
+    year: "2026"
+  },
+  {
+    id: "bla-bli-blu-ai",
+    title: "Bla Bli Blu | AI Fragrance Films",
+    category: "AI Production // Bla Bli Blu",
+    tags: ["AI Production", "AI Fragrance Films", "Generative Video", "Art Direction"],
+    imageUrl: "/images/ai/posters/1219608706.webp",
+    description: "A commercial, product films and a UGC ad across Golden Oud, Love Drunk and Love Addict.",
+    clientBrief: "A commercial, product films and a UGC ad across Golden Oud, Love Drunk and Love Addict.\n\nEach scent gets its own mood — from warm, smoky oud to something lighter and more playful — while the bottle stays accurate in every shot.",
+    deliverables: "AI Production, Art Direction, Product Accuracy, Edit",
+    vimeoIds: ["1219608706", "1219608872", "1219608856", "1219608838"],
+    year: "2026"
+  },
+  {
+    id: "uppeel-ai",
+    title: "Uppeel | AI Skincare Films",
+    category: "AI Production // Uppeel",
+    tags: ["AI Production", "AI Skincare Films", "Generative Video", "Art Direction"],
+    imageUrl: "/images/ai/posters/1219608941.webp",
+    description: "A UGC-style ad and a product film for a body lotion.",
+    clientBrief: "A UGC-style ad and a product film for a body lotion.\n\nThe UGC spot feels filmed on a phone by a real customer; the product film is clean and tactile. Both are generated end to end with AI.",
+    deliverables: "AI Production, Script, Edit",
+    vimeoIds: ["1219608941", "1219608921"],
+    year: "2026"
   }
 ];
 
