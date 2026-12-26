@@ -14,6 +14,7 @@ export interface AIFilm {
   title: string;
   poster?: string; // defaults to /images/ai/posters/<vimeoId>.webp
   vertical?: boolean; // default true (9:16); false = 16:9
+  brand?: string; // shown on the tile when a section mixes brands
 }
 
 export interface AIWork {
@@ -119,32 +120,17 @@ export const AI_WORK: AIWork[] = [
     films: [{ vimeoId: "1254759199", title: "FR-XC product film", vertical: false }],
   },
   {
-    id: "campa-cola",
-    brand: "Campa Cola",
-    format: "AI product films",
-    line: "Short vertical product films with an accurate, ice-cold bottle as the whole story.",
+    id: "campa-cola-uppeel-golden-mirror",
+    brand: "Campa Cola · Uppeel · Golden Mirror",
+    format: "AI product & fashion films",
+    line: "Product films for a cola and a body lotion, and a luxury fashion brand built entirely with AI, with every product, garment and model held consistent from shot to shot.",
     films: [
-      { vimeoId: "1219608915", title: "Product film" },
-      { vimeoId: "1219608904", title: "Product film" },
+      { vimeoId: "1219608915", title: "Product film", brand: "Campa Cola" },
+      { vimeoId: "1219608904", title: "Product film", brand: "Campa Cola" },
+      { vimeoId: "1219608941", title: "UGC ad", brand: "Uppeel" },
+      { vimeoId: "1219608921", title: "Product film", brand: "Uppeel" },
+      { vimeoId: "1209790393", title: "Launch film", brand: "Golden Mirror", poster: "/images/ai/posters/1254759304.webp" },
     ],
-    stills: range("campa-cola", 1, 1),
-  },
-  {
-    id: "uppeel",
-    brand: "Uppeel",
-    format: "AI skincare films",
-    line: "A UGC ad that feels shot on a phone by a real customer, and a clean, tactile product film.",
-    films: [
-      { vimeoId: "1219608941", title: "UGC ad" },
-      { vimeoId: "1219608921", title: "Product film" },
-    ],
-  },
-  {
-    id: "golden-mirror",
-    brand: "Golden Mirror",
-    format: "AI fashion brand · film + editorial",
-    line: "A luxury fashion brand built entirely with AI: one model, one indigo and rust jacquard co-ord and a peacock motif, held consistent across a vertical film and an editorial set.",
-    films: [{ vimeoId: "1209790393", title: "Launch film", poster: "/images/ai/posters/1254759304.webp" }],
     stillsGlob: "golden-mirror",
   },
 ];

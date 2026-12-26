@@ -131,7 +131,7 @@ export default function AIWorkGallery() {
                   />
                 </div>
                 <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/80 font-bold text-center">
-                  <span className="text-[#3079D8]">{film.work.brand}</span> · {current.title}
+                  <span className="text-[#3079D8]">{current.brand ?? film.work.brand}</span> · {current.title}
                 </p>
               </div>
             </motion.div>
@@ -176,7 +176,10 @@ function FilmTile({ film, brand, onClick }: { film: AIFilm; brand: string; onCli
           <Play size={15} className="text-white translate-x-0.5" fill="currentColor" />
         </div>
       </div>
-      <span className="absolute bottom-0 left-0 right-0 p-2.5 font-mono text-[8px] uppercase tracking-widest text-white/90 font-bold leading-snug">{film.title}</span>
+      <span className="absolute bottom-0 left-0 right-0 p-2.5 font-mono text-[8px] uppercase tracking-widest text-white/90 font-bold leading-snug">
+        {film.brand && <span className="block text-[#7fb2ff]">{film.brand}</span>}
+        {film.title}
+      </span>
     </button>
   );
 }
