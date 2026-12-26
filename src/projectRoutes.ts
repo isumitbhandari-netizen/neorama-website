@@ -512,14 +512,6 @@ export const PROJECT_ROUTES: ProjectRoute[] = [
       },
     ],
   },
-  {
-    id: "ai-films-campaigns",
-    category: "ai-production",
-    slug: "ai-films-campaigns",
-    title: "AI Films & Campaigns | AI Commercials, Product Films & UGC — Neorama Studios",
-    description: "AI commercials, a film series, product films, UGC ads, fashion reels and campaign stills, produced end-to-end with AI by Neorama Studios.",
-    ogImageFile: "ai_films_campaigns.jpg",
-  },
 ];
 
 // ── Category landing pages (the portfolio filter "sections") ────────────────

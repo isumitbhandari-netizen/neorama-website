@@ -16,8 +16,7 @@ import MWBCaseStudy from "./components/MWBCaseStudy";
 import KhanSahebCaseStudy from "./components/KhanSahebCaseStudy";
 import GoldenMirrorCaseStudy from "./components/GoldenMirrorCaseStudy";
 import MonarqueCaseStudy from "./components/MonarqueCaseStudy";
-import AIProjectCaseStudy from "./components/AIProjectCaseStudy";
-import { AI_PROJECT_BY_ID } from "./aiProjects";
+import AIWorkGallery from "./components/AIWorkGallery";
 import SocialMediaGallery from "./components/SocialMediaGallery";
 import ServicesShowcase from "./components/ServicesShowcase";
 // @ts-ignore
@@ -325,7 +324,8 @@ export default function App() {
       return proj.category.toLowerCase().includes("social") || proj.category.toLowerCase().includes("campaign") || proj.category.toLowerCase().includes("marketing");
     }
     if (projectFilter === "ai") {
-      return proj.category.toLowerCase().includes("ai production");
+      // AI work is shown all on one page by AIWorkGallery, not as cards.
+      return false;
     }
     if (projectFilter === "brand") {
       return proj.category.toLowerCase().includes("design") || proj.category.toLowerCase().includes("brand") || proj.category.toLowerCase().includes("identity");
@@ -793,11 +793,14 @@ export default function App() {
             })}
           </div>
 
-          {filteredProjects.length === 0 && projectFilter !== "campaign" && (
+          {filteredProjects.length === 0 && projectFilter !== "campaign" && projectFilter !== "ai" && (
             <div className="py-20 text-center bg-background-gray border border-dashed border-soft-gray rounded-xl mt-12">
               <p className="font-mono text-xs text-[#727784]">NO PROJECTS FOUND FOR THIS DISCIPLINE FILTER.</p>
             </div>
           )}
+
+          {/* AI Production work, all on one page — shown inside the ai filter */}
+          {projectFilter === "ai" && <AIWorkGallery />}
 
           {/* Social Media Content Gallery — shown inside the campaign filter */}
           {projectFilter === "campaign" && (
@@ -1297,22 +1300,6 @@ export default function App() {
         <GoldenMirrorCaseStudy
           onClose={closeProject}
           onRequestContact={requestContact}
-        />
-      ) : selectedProject && AI_PROJECT_BY_ID.has(selectedProject.id) ? (
-        <AIProjectCaseStudy
-          project={AI_PROJECT_BY_ID.get(selectedProject.id)!}
-          related={["khan-saheb-ai", "golden-mirror-ai", "monarque-gold-diamond"].map((id) => {
-            const rp = PROJECTS.find((x) => x.id === id)!;
-            return { id, title: rp.title, tag: rp.category.split(" // ")[0], img: rp.imageUrl };
-          })}
-          onClose={closeProject}
-          onRequestContact={requestContact}
-          onSelectProjectById={(id) => {
-            const relProj = PROJECTS.find(p => p.id === id);
-            if (relProj) {
-              openProject(relProj);
-            }
-          }}
         />
       ) : selectedProject?.id === "monarque-gold-diamond" ? (
         <MonarqueCaseStudy

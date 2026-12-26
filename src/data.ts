@@ -346,18 +346,7 @@ export const PROJECTS: Project[] = [
     deliverables: "AI Fashion Film, Generative Editorial Photography, Art Direction, Character & Print Consistency, Macro Detail, Editorial Retouch",
     vimeoIds: ["1209790393"],
     year: "2026"
-  },
-  {
-    id: "ai-films-campaigns",
-    title: "AI Films & Campaigns | Commercials, Product Films, UGC & Stills",
-    category: "AI Production // AI Films & Campaigns",
-    tags: ["AI Production", "AI Commercials", "Product Films", "UGC", "AI Fashion"],
-    imageUrl: "/images/ai/hero-rapido.webp",
-    description: "Commercials, a film series, product films, UGC ads, fashion reels and campaign stills, produced end-to-end with AI across beverages, fashion, jewellery, fragrance, tech, mobility and industrial brands.",
-    clientBrief: "Commercials, film series, product films, UGC ads, fashion reels and campaign stills, produced end-to-end with AI.",
-    deliverables: "Concept, Script, Storyboard, AI Production, Edit, Colour, Sound",
-    year: "2026"
-  },
+  }
 ];
 
 export const SERVICES: Service[] = [
