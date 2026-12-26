@@ -1301,6 +1301,10 @@ export default function App() {
       ) : selectedProject && AI_PROJECT_BY_ID.has(selectedProject.id) ? (
         <AIProjectCaseStudy
           project={AI_PROJECT_BY_ID.get(selectedProject.id)!}
+          related={["khan-saheb-ai", "golden-mirror-ai", "monarque-gold-diamond"].map((id) => {
+            const rp = PROJECTS.find((x) => x.id === id)!;
+            return { id, title: rp.title, tag: rp.category.split(" // ")[0], img: rp.imageUrl };
+          })}
           onClose={closeProject}
           onRequestContact={requestContact}
           onSelectProjectById={(id) => {

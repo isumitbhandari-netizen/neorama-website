@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { ArrowLeft, ChevronLeft, ChevronRight, X, Maximize2, ChevronDown, ArrowRight, Play } from "lucide-react";
-import { AI_PROJECTS, type AIProject } from "../aiProjects";
+import type { AIProject } from "../aiProjects";
 
 // Shared case-study page for the AI Production projects in src/aiProjects.ts.
 // Same layout language as MonarqueCaseStudy: hero, overview, films grid,
@@ -12,9 +12,10 @@ interface Props {
   onClose: () => void;
   onRequestContact?: () => void;
   onSelectProjectById: (id: string) => void;
+  related?: { id: string; title: string; tag: string; img: string }[];
 }
 
-export default function AIProjectCaseStudy({ project: p, onClose, onRequestContact, onSelectProjectById }: Props) {
+export default function AIProjectCaseStudy({ project: p, onClose, onRequestContact, onSelectProjectById, related = [] }: Props) {
   const stills = (p.stills || []).flatMap((s) => s.images);
   const tall = p.films.filter((f) => f.vertical !== false);
   const wide = p.films.filter((f) => f.vertical === false);
@@ -74,7 +75,6 @@ export default function AIProjectCaseStudy({ project: p, onClose, onRequestConta
     setTimeout(() => onSelectProjectById(id), 180);
   };
 
-  const related = [...AI_PROJECTS.filter((x) => x.id !== p.id).slice(0, 3)];
   const film = openFilm !== null ? p.films[openFilm] : null;
   const filmCard = (f: (typeof p.films)[number]) => (
     <motion.div
@@ -89,7 +89,7 @@ export default function AIProjectCaseStudy({ project: p, onClose, onRequestConta
     >
       <img
         src={`/images/ai/posters/${f.vimeoId}.webp`}
-        alt={`${p.brand} — ${f.title}`}
+        alt={`${f.brand ?? p.brand} — ${f.title}`}
         className="absolute inset-0 w-full h-full object-cover opacity-90 transition-transform duration-700 group-hover:scale-[1.05]"
         loading="lazy"
       />
@@ -100,6 +100,7 @@ export default function AIProjectCaseStudy({ project: p, onClose, onRequestConta
         </div>
       </div>
       <div className="absolute bottom-0 left-0 right-0 p-3">
+        {f.brand && <p className="font-mono text-[7.5px] uppercase tracking-widest text-[#7fb2ff] font-black leading-snug">{f.brand}</p>}
         <p className="font-mono text-[8px] uppercase tracking-widest text-white/90 font-bold leading-snug">{f.title}</p>
       </div>
     </motion.div>
@@ -168,8 +169,8 @@ export default function AIProjectCaseStudy({ project: p, onClose, onRequestConta
             </h2>
             <div className="pt-8 grid grid-cols-2 gap-y-6 gap-x-4 border-t border-neutral-150">
               <div>
-                <p className="font-mono text-[9px] text-neutral-400 uppercase tracking-widest font-black">{p.isClient ? "Client //" : "Brand //"}</p>
-                <p className="font-sans text-xs font-bold text-neutral-800">{p.brand}</p>
+                <p className="font-mono text-[9px] text-neutral-400 uppercase tracking-widest font-black">Deliverables //</p>
+                <p className="font-sans text-xs font-bold text-neutral-800">{p.films.length} AI Films{stills.length ? `, ${stills.length} Stills` : ""}</p>
               </div>
               <div>
                 <p className="font-mono text-[9px] text-neutral-400 uppercase tracking-widest font-black">Category //</p>
@@ -196,7 +197,7 @@ export default function AIProjectCaseStudy({ project: p, onClose, onRequestConta
       <section className="bg-neutral-50/60 py-16 md:py-24 px-6 md:px-12 border-b border-neutral-100">
         <div className="max-w-7xl mx-auto space-y-10">
           <div className="text-center space-y-3">
-            <span className="font-mono text-[10px] text-neutral-400 uppercase tracking-[0.3em] font-black block">AI FILMS // {p.brand}</span>
+            <span className="font-mono text-[10px] text-neutral-400 uppercase tracking-[0.3em] font-black block">AI FILMS // {p.films.length} FILMS</span>
             <h3 className="font-display text-2xl md:text-3xl font-extrabold uppercase tracking-tight text-neutral-900">
               {p.films.length > 1 ? "The Films" : "The Film"}
             </h3>
@@ -208,7 +209,7 @@ export default function AIProjectCaseStudy({ project: p, onClose, onRequestConta
           {tall.length > 0 && (
             <div
               className={`grid gap-4 md:gap-5 mx-auto ${
-                tall.length === 1 ? "grid-cols-1 max-w-[300px]" : tall.length === 2 ? "grid-cols-2 max-w-[600px]" : tall.length <= 4 ? "grid-cols-2 md:grid-cols-4 max-w-5xl" : "grid-cols-2 sm:grid-cols-3 lg:grid-cols-5"
+                tall.length === 1 ? "grid-cols-1 max-w-[300px]" : tall.length === 2 ? "grid-cols-2 max-w-[600px]" : tall.length <= 4 ? "grid-cols-2 md:grid-cols-4 max-w-5xl" : "grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6"
               }`}
             >
               {tall.map(filmCard)}
@@ -226,7 +227,7 @@ export default function AIProjectCaseStudy({ project: p, onClose, onRequestConta
             return (
               <div key={sec.title} className="space-y-8">
                 <div className="text-center space-y-3">
-                  <span className="font-mono text-[10px] text-neutral-400 uppercase tracking-[0.3em] font-black block">AI STILLS // {p.brand}</span>
+                  <span className="font-mono text-[10px] text-neutral-400 uppercase tracking-[0.3em] font-black block">AI STILLS // {sec.images.length} FRAMES</span>
                   <h3 className="font-display text-2xl md:text-3xl font-extrabold uppercase tracking-tight text-neutral-900">{sec.title}</h3>
                   <div className="w-16 h-[2px] bg-neutral-900 mx-auto" />
                 </div>
@@ -262,8 +263,8 @@ export default function AIProjectCaseStudy({ project: p, onClose, onRequestConta
             <h3 className="font-display font-black text-2xl uppercase tracking-tight text-neutral-900 border-b border-neutral-100 pb-5">Project Specifications</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8">
               <div className="space-y-1.5">
-                <span className="font-mono text-[10px] text-neutral-400 uppercase tracking-widest font-bold block">{p.isClient ? "Client //" : "Brand //"}</span>
-                <p className="font-sans text-[15px] font-extrabold text-neutral-900">{p.brand}</p>
+                <span className="font-mono text-[10px] text-neutral-400 uppercase tracking-widest font-bold block">Assets Delivered //</span>
+                <p className="font-sans text-[15px] font-extrabold text-neutral-900">{p.films.length} AI Films{stills.length ? `, ${stills.length} Stills` : ""}</p>
               </div>
               <div className="space-y-1.5">
                 <span className="font-mono text-[10px] text-neutral-400 uppercase tracking-widest font-bold block">Industry //</span>
@@ -306,6 +307,7 @@ export default function AIProjectCaseStudy({ project: p, onClose, onRequestConta
       </section>
 
       {/* RELATED */}
+      {related.length > 0 && (
       <section className="bg-neutral-950 py-24 md:py-36 text-white overflow-hidden relative">
         <div className="max-w-6xl mx-auto px-6 relative z-10">
           <div className="space-y-3 mb-16">
@@ -320,12 +322,12 @@ export default function AIProjectCaseStudy({ project: p, onClose, onRequestConta
                 className="group relative rounded-xl overflow-hidden bg-neutral-900 aspect-[4/3] cursor-pointer shadow-xl flex flex-col justify-end p-6"
               >
                 <div className="absolute inset-0">
-                  <img src={rel.hero} alt={rel.brand} className="w-full h-full object-cover opacity-40 group-hover:opacity-65 transition-opacity duration-500" />
+                  <img src={rel.img} alt={rel.title} className="w-full h-full object-cover opacity-40 group-hover:opacity-65 transition-opacity duration-500" />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/35 to-transparent" />
                 </div>
                 <div className="relative z-10 space-y-2 text-left">
-                  <span className="bg-white/15 text-white/90 border border-white/20 font-mono text-[8px] uppercase px-2 py-0.5 rounded tracking-widest font-black">{rel.kicker}</span>
-                  <h3 className="font-display font-extrabold uppercase text-xs md:text-sm text-white tracking-wide group-hover:text-[#3079D8] transition-colors leading-tight">{rel.brand}</h3>
+                  <span className="bg-white/15 text-white/90 border border-white/20 font-mono text-[8px] uppercase px-2 py-0.5 rounded tracking-widest font-black">{rel.tag}</span>
+                  <h3 className="font-display font-extrabold uppercase text-xs md:text-sm text-white tracking-wide group-hover:text-[#3079D8] transition-colors leading-tight">{rel.title}</h3>
                   <div className="pt-2 flex items-center gap-1.5 font-mono text-[8px] uppercase text-[#3079D8] font-black tracking-widest">
                     <span>EXPLORE PROJECT</span>
                     <ChevronRight size={10} />
@@ -336,6 +338,7 @@ export default function AIProjectCaseStudy({ project: p, onClose, onRequestConta
           </div>
         </div>
       </section>
+      )}
 
       <footer className="bg-neutral-950 py-16 text-center text-neutral-600 border-t border-neutral-900/60 font-mono text-[10px] tracking-widest uppercase">
         <p>© 2026 NEORAMA STUDIO. AI PRODUCTION — CONTENT, DESIGN &amp; DEVELOPMENT.</p>
@@ -406,7 +409,7 @@ export default function AIProjectCaseStudy({ project: p, onClose, onRequestConta
                 />
               </div>
               <div className="text-center space-y-1">
-                <p className="font-mono text-[9px] uppercase tracking-[0.25em] font-bold text-[#3079D8]">{p.brand} // AI Production</p>
+                <p className="font-mono text-[9px] uppercase tracking-[0.25em] font-bold text-[#3079D8]">{film.brand ?? p.brand} // AI Production</p>
                 <h3 className="font-display text-base font-extrabold text-white uppercase tracking-wide">{film.title}</h3>
               </div>
             </div>

@@ -1,5 +1,7 @@
 /**
- * AI Production projects rendered by the shared AIProjectCaseStudy page.
+ * AI Production work shown on ONE consolidated page ("AI Films & Campaigns").
+ * AI_WORK below keeps the per-brand source lists; AI_COLLECTION merges them,
+ * interleaving brands so no brand sits in a block, and is what the site shows.
  * Pure data (no asset imports) so prerender.tsx can read it too. Images are
  * plain paths under /public/images/ai (posters = Vimeo frame grabs, stills =
  * campaign/web frames), already WebP.
@@ -12,6 +14,7 @@
 export interface AIFilm {
   vimeoId: string;
   title: string;
+  brand?: string; // set on the consolidated page so each tile names its brand
   vertical?: boolean; // default true (9:16); false = 16:9
 }
 
@@ -39,7 +42,7 @@ const P = (id: string) => `/images/ai/posters/${id}.webp`;
 const range = (prefix: string, from: number, to: number) =>
   Array.from({ length: to - from + 1 }, (_, i) => `/images/ai/stills/${prefix}-${String(from + i).padStart(3, "0")}.webp`);
 
-export const AI_PROJECTS: AIProject[] = [
+const AI_WORK: AIProject[] = [
   {
     id: "star-cement-star-vivaah",
     brand: "Star Cement × Star Vivaah",
@@ -232,4 +235,39 @@ export const AI_PROJECTS: AIProject[] = [
   },
 ];
 
-export const AI_PROJECT_BY_ID = new Map(AI_PROJECTS.map((p) => [p.id, p]));
+// Round-robin across brands: one item from each brand in turn.
+function interleave<T>(lists: T[][]): T[] {
+  const out: T[] = [];
+  for (let i = 0; out.length < lists.reduce((n, l) => n + l.length, 0); i++)
+    for (const l of lists) if (l[i] !== undefined) out.push(l[i]);
+  return out;
+}
+
+const allFilms = AI_WORK.map((p) => p.films.map((f) => ({ ...f, brand: p.brand })));
+
+export const AI_COLLECTION: AIProject = {
+  id: "ai-films-campaigns",
+  brand: "AI Films & Campaigns",
+  headline: "AI Films & Campaigns",
+  kicker: "AI Production",
+  tagline: "COMMERCIALS // PRODUCT FILMS // UGC // FASHION // STILLS",
+  isClient: false,
+  industry: "FMCG, Fashion, Jewellery, Tech, Mobility, Industrial",
+  hero: "/images/ai/hero-rapido.webp",
+  intro: [
+    "Commercials, film series, product films, UGC ads, fashion reels and campaign stills, produced end-to-end with AI across beverages, fashion, jewellery, fragrance, skincare, consumer tech, mobility and industrial brands.",
+    "Every piece starts the way a live-action job does, with a script and a storyboard, then gets generated shot by shot with characters, products and garments held consistent from frame to frame, and is finished with a real edit, grade and sound mix. The work includes a ten-part film series for Star Cement × Star Vivaah alongside work featuring Rapido, Campa Cola, Mitsubishi Electric, Linen and Linens, Kataria Jewels, Atovio, Bla Bli Blu and Uppeel.",
+  ],
+  services: ["Concept", "Script", "Storyboard", "AI Production", "Character & Product Consistency", "UGC", "Edit", "Colour", "Sound", "Web Design"],
+  films: interleave(allFilms.map((l) => l.filter((f) => f.vertical === false)))
+    .concat(interleave(allFilms.map((l) => l.filter((f) => f.vertical !== false)))),
+  stills: [
+    {
+      title: "Campaign Stills",
+      images: interleave(AI_WORK.map((p) => (p.stills || []).filter((s) => s.title !== "Website Design").flatMap((s) => s.images))),
+    },
+    { title: "Website Design", images: AI_WORK.flatMap((p) => (p.stills || []).filter((s) => s.title === "Website Design").flatMap((s) => s.images)) },
+  ],
+};
+
+export const AI_PROJECT_BY_ID = new Map([[AI_COLLECTION.id, AI_COLLECTION]]);

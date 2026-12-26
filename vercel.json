@@ -1,5 +1,12 @@
 {
   "buildCommand": "vite build && npx tsx prerender.tsx",
   "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/projects/ai-production/:slug(star-cement-star-vivaah|kataria-jewels|linen-and-linens|rapido|mitsubishi-electric|campa-cola|atovio-pebble|bla-bli-blu|uppeel)",
+      "destination": "/projects/ai-production/ai-films-campaigns",
+      "permanent": true
+    }
+  ],
   "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
 }
